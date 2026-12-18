@@ -1,7 +1,6 @@
 # Nikto ile Apache Web Sunucusu Yapılandırma Denetimi ve Sıkılaştırma
 
-**Hazırlayan:** _Ad Soyad_
-**Ders:** _Ders adı / kodu_
+**Hazırlayan:** İlayda Elif Akyer\
 **Tarih:** 18.12.2026
 
 ---
