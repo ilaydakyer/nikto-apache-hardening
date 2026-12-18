@@ -1,3 +1,7 @@
 # Ayar dosyalari Linux konteynerine baglandigi icin satir sonlari
 # her bilgisayarda LF kalsin (Windows'ta CRLF'ye cevrilmesin).
 * text=auto eol=lf
+
+# Nikto'nun urettigi HTML raporlar kod degil, belgedir.
+# GitHub depo dilini hesaplarken bunlari saymasin.
+rapor/*.htm linguist-documentation
