@@ -1,0 +1,122 @@
+﻿DOGRULAMA KANITLARI - SONRA (sikilastirilmis yapilandirma)
+Tarih: 2026-12-18 18:54
+
+===== 1. Surum sizintisi: curl -I http://localhost:8081/ =====
+HTTP/1.1 200 OK
+Date: Fri, 18 Dec 2026 15:54:05 GMT
+Server: Apache
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src 'self'; frame-ancestors 'none'
+Referrer-Policy: no-referrer
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Last-Modified: Sun, 06 Dec 2026 21:25:29 GMT
+ETag: "bf-661fdbf938440"
+Accept-Ranges: bytes
+Content-Length: 191
+Content-Type: text/html
+
+===== 2. Hata sayfasi imzasi: curl -i http://localhost:8081/olmayan-sayfa =====
+HTTP/1.1 404 Not Found
+Date: Fri, 18 Dec 2026 15:54:05 GMT
+Server: Apache
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src 'self'; frame-ancestors 'none'
+Referrer-Policy: no-referrer
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Content-Length: 236
+Content-Type: text/html; charset=iso-8859-1
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<title>404 Not Found</title>
+</head><body>
+<h1>Not Found</h1>
+<p>The requested URL was not found on this server.</p>
+</body></html>
+
+===== 3. TRACE: curl -i -X TRACE http://localhost:8081/ =====
+HTTP/1.1 405 Method Not Allowed
+Date: Fri, 18 Dec 2026 15:54:05 GMT
+Server: Apache
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src 'self'; frame-ancestors 'none'
+Referrer-Policy: no-referrer
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Allow: 
+Content-Length: 262
+Content-Type: text/html; charset=iso-8859-1
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<title>405 Method Not Allowed</title>
+</head><body>
+<h1>Method Not Allowed</h1>
+<p>The requested method TRACE is not allowed for this URL.</p>
+</body></html>
+
+===== 4a. Dizin listeleme: curl -i http://localhost:8081/yedek/ =====
+HTTP/1.1 404 Not Found
+Date: Fri, 18 Dec 2026 15:54:05 GMT
+Server: Apache
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src 'self'; frame-ancestors 'none'
+Referrer-Policy: no-referrer
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Content-Length: 236
+Content-Type: text/html; charset=iso-8859-1
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<title>404 Not Found</title>
+</head><body>
+<h1>Not Found</h1>
+<p>The requested URL was not found on this server.</p>
+</body></html>
+
+===== 4b. Ikinci katman (FilesMatch) testi: curl -I http://localhost:8081/deneme.bak =====
+HTTP/1.1 403 Forbidden
+Date: Fri, 18 Dec 2026 15:54:05 GMT
+Server: Apache
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src 'self'; frame-ancestors 'none'
+Referrer-Policy: no-referrer
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Content-Type: text/html; charset=iso-8859-1
+
+===== 5. Status sayfasi: curl -I http://localhost:8081/server-status =====
+HTTP/1.1 404 Not Found
+Date: Fri, 18 Dec 2026 15:54:05 GMT
+Server: Apache
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src 'self'; frame-ancestors 'none'
+Referrer-Policy: no-referrer
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Content-Type: text/html; charset=iso-8859-1
+
+===== 6. Kok neden: lab.conf etkin satirlar =====
+15:ServerTokens Prod
+20:ServerSignature Off
+25:TraceEnable Off
+31:    Options -Indexes
+32:    Require all granted
+38:<FilesMatch "\.(bak|old|orig|swp|tmp|conf)$">
+39:    Require all denied
+40:</FilesMatch>
+47:# (Gercekten gerekseydi: "Require ip 127.0.0.1" ile sadece sunucunun
+54:Header always set X-Content-Type-Options "nosniff"
+59:# X-Frame-Options basliginin modern karsiligi budur.
+60:Header always set Content-Security-Policy "default-src 'self'; frame-ancestors 'none'"
+63:Header always set Referrer-Policy "no-referrer"
+67:Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+===== 4c. -Indexes testi: index.html olmayan gecici klasor, curl -I http://localhost:8081/bos-klasor/ =====
+HTTP/1.1 403 Forbidden
+Date: Fri, 18 Dec 2026 15:54:12 GMT
+Server: Apache
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src 'self'; frame-ancestors 'none'
+Referrer-Policy: no-referrer
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Content-Type: text/html; charset=iso-8859-1
+
+(test klasoru sonra silindi)

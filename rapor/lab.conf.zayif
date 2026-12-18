@@ -1,0 +1,45 @@
+# =====================================================================
+# lab.conf - BILEREK ZAYIF YAPILANDIRMA (Adim 1)
+# =====================================================================
+# Bu dosya sunucuya Dockerfile'daki "Include conf/lab/*.conf" satiri
+# sayesinde yuklenir. Asagidaki her ayar, gercek sunucularda sik
+# gorulen bir yanlistir. Nikto'nun bunlari bulmasini bekliyoruz.
+#
+# ONEMLI: Apache'de yorum (#) satirin BASINDA olmalidir.
+# "ServerTokens Full  # aciklama" gibi satir sonu yorumu HATA verir.
+
+# --- 1. Surum sizintisi ---------------------------------------------
+# Server basliginda tam surum ve isletim sistemi gonderilir,
+# ornek: "Server: Apache/2.4.62 (Unix)". Saldirgan bu surume ait
+# bilinen aciklari (CVE) dogrudan arayabilir.
+ServerTokens Full
+
+# --- 2. Hata sayfasi imzasi -----------------------------------------
+# 404 gibi hata sayfalarinin altina "Apache/2.4.x Server at ..."
+# satiri eklenir. Ayni bilgiyi ikinci bir yoldan sizdirir.
+ServerSignature On
+
+# --- 3. TRACE metodu ------------------------------------------------
+# TRACE, gelen istegi oldugu gibi geri yansitir. Hata ayiklama disinda
+# kullanimi yoktur; Cross-Site Tracing (XST) saldirilarina zemin hazirlar.
+TraceEnable On
+
+# --- 4. Dizin listeleme ---------------------------------------------
+# Klasorde index.html yoksa Apache klasorun icerigini listeler.
+# Boylece /yedek/ icindeki .bak dosyasi herkese gorunur.
+<Directory "/usr/local/apache2/htdocs">
+    Options Indexes FollowSymLinks
+    Require all granted
+</Directory>
+
+# --- 5. Durum sayfasi herkese acik ----------------------------------
+# /server-status; calisma suresi, istenen adresler ve istemci IP'leri
+# gibi ic bilgileri gosterir. "Require all granted" = herkes gorebilir.
+<Location "/server-status">
+    SetHandler server-status
+    Require all granted
+</Location>
+
+# --- 6. Eksik guvenlik basliklari -----------------------------------
+# Burada bilerek HICBIR "Header" ayari yok. X-Frame-Options,
+# X-Content-Type-Options gibi basliklarin eksikligini Nikto raporlayacak.

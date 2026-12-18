@@ -1,0 +1,3 @@
+# Ayar dosyalari Linux konteynerine baglandigi icin satir sonlari
+# her bilgisayarda LF kalsin (Windows'ta CRLF'ye cevrilmesin).
+* text=auto eol=lf

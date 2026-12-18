@@ -1,0 +1,7 @@
+# Nikto'nun kaynak kodu bu depoya ait degil; yanlislikla buraya
+# klonlanirsa GitHub'a gitmesin.
+nikto/
+
+# Log ve gecici dosyalar
+*.log
+*.tmp

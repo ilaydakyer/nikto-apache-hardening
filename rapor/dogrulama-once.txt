@@ -1,0 +1,83 @@
+﻿DOGRULAMA KANITLARI - ONCE (zayif yapilandirma)
+Tarih: 2026-12-18 18:31
+
+===== 1. Surum sizintisi: curl -I http://localhost:8081/ =====
+HTTP/1.1 200 OK
+Date: Fri, 18 Dec 2026 15:31:06 GMT
+Server: Apache/2.4.72 (Unix)
+Last-Modified: Sun, 06 Dec 2026 21:25:29 GMT
+ETag: "bf-661fdbf938440"
+Accept-Ranges: bytes
+Content-Length: 191
+Content-Type: text/html
+
+===== 2. Hata sayfasi imzasi: curl -i http://localhost:8081/olmayan-sayfa =====
+HTTP/1.1 404 Not Found
+Date: Fri, 18 Dec 2026 15:31:06 GMT
+Server: Apache/2.4.72 (Unix)
+Content-Length: 311
+Content-Type: text/html; charset=iso-8859-1
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<title>404 Not Found</title>
+</head><body>
+<h1>Not Found</h1>
+<p>The requested URL was not found on this server.</p>
+<hr>
+<address>Apache/2.4.72 (Unix) Server at localhost Port 8081</address>
+</body></html>
+
+===== 3. TRACE: curl -i -X TRACE http://localhost:8081/ =====
+HTTP/1.1 200 OK
+Date: Fri, 18 Dec 2026 15:31:06 GMT
+Server: Apache/2.4.72 (Unix)
+Transfer-Encoding: chunked
+Content-Type: message/http
+
+TRACE / HTTP/1.1
+Host: localhost:8081
+User-Agent: curl/8.23.0
+Accept: */*
+X-Gizli-Test: bu-satir-geri-yansiyacak
+
+
+===== 4. Dizin listeleme: curl -i http://localhost:8081/yedek/ =====
+HTTP/1.1 200 OK
+Date: Fri, 18 Dec 2026 15:31:06 GMT
+Server: Apache/2.4.72 (Unix)
+Content-Length: 371
+Content-Type: text/html;charset=ISO-8859-1
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+ <head>
+  <title>Index of /yedek</title>
+ </head>
+ <body>
+<h1>Index of /yedek</h1>
+<ul><li><a href="/"> Parent Directory</a></li>
+<li><a href="site.conf.bak"> site.conf.bak</a></li>
+</ul>
+<address>Apache/2.4.72 (Unix) Server at localhost Port 8081</address>
+</body></html>
+
+===== 5. Status sayfasi: curl -I http://localhost:8081/server-status =====
+HTTP/1.1 200 OK
+Date: Fri, 18 Dec 2026 15:31:06 GMT
+Server: Apache/2.4.72 (Unix)
+Content-Type: text/html; charset=ISO-8859-1
+
+===== 6. Kok neden: lab.conf ilgili satirlar =====
+15:ServerTokens Full
+20:ServerSignature On
+25:TraceEnable On
+31:    Options Indexes FollowSymLinks
+32:    Require all granted
+36:# /server-status; calisma suresi, istenen adresler ve istemci IP'leri
+37:# gibi ic bilgileri gosterir. "Require all granted" = herkes gorebilir.
+38:<Location "/server-status">
+39:    SetHandler server-status
+40:    Require all granted
+44:# Burada bilerek HICBIR "Header" ayari yok. X-Frame-Options,
+45:# X-Content-Type-Options gibi basliklarin eksikligini Nikto raporlayacak.
